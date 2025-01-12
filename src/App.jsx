@@ -1,0 +1,252 @@
+import { useState } from 'react'
+import { Button } from "@/components/ui/button"
+import { Card } from "@/components/ui/card"
+import { Input } from "@/components/ui/input"
+import { useToast } from "@/hooks/use-toast"
+import { Phone } from "lucide-react"
+import { Clock } from "lucide-react"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
+import { motion } from "framer-motion";
+
+// Add this container variant outside your component
+const textContainer = {
+  hidden: { opacity: 0 },
+  visible: (i = 1) => ({
+    opacity: 1,
+    transition: { staggerChildren: 0.08, delayChildren: 0.02 * i },
+  }),
+};
+
+
+
+const textChild = {
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: {
+      type: "spring",
+      damping: 12,
+      stiffness: 100,
+    },
+  },
+  hidden: {
+    opacity: 0,
+    x: 20,
+  },
+};
+
+function App() {
+  const { toast } = useToast()
+  const [countryCode, setCountryCode] = useState('+1');
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    nationality: '',
+    phone: '',
+  });
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    const submissionData = {
+      ...formData,
+      phone: `${countryCode}${formData.phone.replace(/\D/g, '')}`
+    };
+
+    try {
+      const response = await fetch('https://orangeghost.app.n8n.cloud/webhook/make-a-call', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(submissionData)
+      });
+
+      if (response.ok) {
+        toast({
+          title: "Success!",
+          description: "We'll contact you soon.",
+          variant: "default",
+        });
+        // Optionally clear the form
+        setFormData({
+          name: '',
+          email: '',
+          nationality: '',
+          phone: '',
+        });
+      } else {
+        toast({
+          title: "Error",
+          description: "Something went wrong. Please try again.",
+          variant: "destructive",
+        });
+      }
+    } catch (error) {
+      console.error('Error:', error);
+      toast({
+        title: "Error",
+        description: "Failed to submit form. Please check your connection.",
+        variant: "destructive",
+      });
+    }
+  };
+
+  const handleChange = (e) => {
+    const { id, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [id]: value
+    }));
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50 overflow-hidden">
+      <motion.div
+        className="flex flex-col items-center justify-center"
+        initial={{ y: "30vh" }}
+        animate={{ y: 0 }}
+        transition={{
+          duration: 0.8,
+          delay: 1.2,
+          ease: "easeOut"
+        }}
+      >
+        <motion.p
+          className="text-4xl font-bold mb-8"
+          variants={textContainer}
+          initial="hidden"
+          animate="visible"
+        >
+          {Array.from("Welcome to Neura").map((letter, index) => (
+            <motion.span
+              key={index}
+              variants={textChild}
+            >
+              {letter}
+            </motion.span>
+          ))}
+          <motion.span
+            className="text-orange-500"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1.2 }}
+          >
+            Talk
+          </motion.span>
+        </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{
+            duration: 0.5,
+            delay: 1.5,
+            ease: "easeOut"
+          }}
+        >
+          <Card className="w-[400px] p-6 bg-white border-gray-200 shadow-xl rounded-xl">
+            <div className="flex flex-col items-center justify-center">
+              <p className="text-lg font-medium mb-4">Please enter your contact information</p>
+            </div>
+            <form className="space-y-4" onSubmit={handleSubmit}>
+              <div className="space-y-2">
+                <label htmlFor="name" className="text-sm font-medium text-gray-700">
+                  Full Name
+                </label>
+                <Input
+                  type="text"
+                  id="name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  placeholder="John Doe"
+                  className="rounded-xl focus:border-orange-500 focus:ring-0 focus-visible:ring-0"
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <label htmlFor="email" className="text-sm font-medium text-gray-700">
+                    Email
+                  </label>
+                  <Input
+                    type="email"
+                    id="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    placeholder="john@example.com"
+                    className="rounded-xl focus:border-orange-500 focus:ring-0 focus-visible:ring-0"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <label htmlFor="nationality" className="text-sm font-medium text-gray-700">
+                    Nationality
+                  </label>
+                  <Input
+                    type="text"
+                    id="nationality"
+                    value={formData.nationality}
+                    onChange={handleChange}
+                    placeholder="American"
+                    className="rounded-xl focus:border-orange-500 focus:ring-0 focus-visible:ring-0"
+                  />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <label htmlFor="phone" className="text-sm font-medium text-gray-700">
+                  Phone Number
+                </label>
+                <div className="flex">
+                  <Select
+                    defaultValue="+1"
+                    onValueChange={(value) => setCountryCode(value)}
+                  >
+                    <SelectTrigger className="w-[80px] rounded-l-xl rounded-r-none border-r-0">
+                      <SelectValue placeholder="Code" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-white">
+                      <SelectItem value="+1">+1</SelectItem>
+                      <SelectItem value="+44">+44</SelectItem>
+                      <SelectItem value="+52">+52</SelectItem>
+                      <SelectItem value="+33">+33</SelectItem>
+                      <SelectItem value="+49">+49</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <Input
+                    type="tel"
+                    id="phone"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    placeholder="(555) 000-0000"
+                    className="rounded-l-none rounded-r-xl focus:border-orange-500 focus:ring-0 focus-visible:ring-0"
+                  />
+                </div>
+              </div>
+
+              <div className="pt-4">
+                <div className="flex flex-row bg-green-200 rounded-xl p-2">
+                  <Clock className="w-5 h-5 mr-2 ml-1 text-green-500" />
+                  <p className="text-sm font-medium text-black">We will reach out in a few minutes</p>
+                </div>
+              </div>
+
+              <Button
+                type="submit"
+                className="w-full rounded-xl bg-orange-500 hover:bg-orange-400"
+              >
+                Submit
+              </Button>
+            </form>
+          </Card>
+        </motion.div>
+      </motion.div>
+    </div>
+  )
+}
+
+export default App
