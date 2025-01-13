@@ -60,7 +60,7 @@ function App() {
     };
 
     try {
-      const response = await fetch('https://orangeghost.app.n8n.cloud/webhook-test/make-a-call', {
+      const response = await fetch('https://orangeghost.app.n8n.cloud/webhook/make-a-call', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
