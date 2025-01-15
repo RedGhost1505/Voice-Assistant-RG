@@ -82,6 +82,7 @@ function App() {
           email: '',
           nationality: '',
           phone: '',
+          url: '',
         });
         return;
       }
@@ -97,6 +98,7 @@ function App() {
           email: '',
           nationality: '',
           phone: '',
+          url: '',
         });
       } else {
         throw new Error('Response not OK');
