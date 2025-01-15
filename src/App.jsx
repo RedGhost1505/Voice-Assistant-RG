@@ -49,6 +49,7 @@ function App() {
     email: '',
     nationality: '',
     phone: '',
+    url: '',
   });
 
   const handleSubmit = async (e) => {
@@ -60,7 +61,7 @@ function App() {
     };
 
     try {
-      const response = await fetch('https://orangeghost.app.n8n.cloud/webhook/make-a-call', {
+      const response = await fetch('https://hook.us2.make.com/5tgjuuuypvdihtcc4dibwo89mp4cvxyi', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -130,7 +131,7 @@ function App() {
     <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50 overflow-hidden">
       <motion.div
         className="flex flex-col items-center justify-center"
-        initial={{ y: "30vh" }}
+        initial={{ y: "40vh" }}
         animate={{ y: 0 }}
         transition={{
           duration: 0.8,
@@ -248,6 +249,19 @@ function App() {
                     className="rounded-l-none rounded-r-xl focus:border-orange-500 focus:ring-0 focus-visible:ring-0"
                   />
                 </div>
+              </div>
+              <div className="space-y-2">
+                <label htmlFor="name" className="text-sm font-medium text-gray-700">
+                  URL of your website
+                </label>
+                <Input
+                  type="text"
+                  id="url"
+                  value={formData.url}
+                  onChange={handleChange}
+                  placeholder="https://example.com"
+                  className="rounded-xl focus:border-orange-500 focus:ring-0 focus-visible:ring-0"
+                />
               </div>
 
               <div className="pt-4">
