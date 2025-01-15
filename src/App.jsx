@@ -133,7 +133,7 @@ function App() {
     <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50 overflow-hidden">
       <motion.div
         className="flex flex-col items-center justify-center"
-        initial={{ y: "40vh" }}
+        initial={{ y: "50%" }}
         animate={{ y: 0 }}
         transition={{
           duration: 0.8,
