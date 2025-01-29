@@ -231,8 +231,8 @@ function App() {
                       <SelectItem value="spanish">Spanish (Español)</SelectItem>
                       <SelectItem value="french">French (Français)</SelectItem>
                       <SelectItem value="german">German (Deutsch)</SelectItem>
-                      {/* <SelectItem value="italian">Italian (Italiano)</SelectItem>
                       <SelectItem value="portuguese">Portuguese (Português)</SelectItem>
+                      {/* <SelectItem value="italian">Italian (Italiano)</SelectItem>
                       <SelectItem value="russian">Russian (Русский)</SelectItem>
                       <SelectItem value="japanese">Japanese (日本語)</SelectItem>
                       <SelectItem value="korean">Korean (한국어)</SelectItem>
