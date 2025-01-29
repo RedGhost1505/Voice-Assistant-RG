@@ -260,11 +260,15 @@ function App() {
                       <SelectValue placeholder="Code" />
                     </SelectTrigger>
                     <SelectContent className="bg-white">
-                      <SelectItem value="+1">+1</SelectItem>
-                      <SelectItem value="+44">+44</SelectItem>
-                      <SelectItem value="+52">+52</SelectItem>
-                      <SelectItem value="+33">+33</SelectItem>
-                      <SelectItem value="+49">+49</SelectItem>
+                      <SelectItem value="+1">+1 (US)</SelectItem>
+                      <SelectItem value="+52">+52 (MX)</SelectItem>
+                      <SelectItem value="+57">+57 (Col)</SelectItem>
+                      <SelectItem value="+54">+54 (Arg)</SelectItem>
+                      <SelectItem value="+591">+591 (Bol)</SelectItem>
+                      <SelectItem value="+51">+51 (Peru)</SelectItem>
+                      <SelectItem value="+55">+55 (Br)</SelectItem>
+                      <SelectItem value="+33">+33 (Fr)</SelectItem>
+                      <SelectItem value="+49">+49 (Gr)</SelectItem>
                     </SelectContent>
                   </Select>
                   <Input
