@@ -47,7 +47,7 @@ function App() {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    nationality: '',
+    language: '',
     phone: '',
     url: '',
   });
@@ -80,7 +80,7 @@ function App() {
         setFormData({
           name: '',
           email: '',
-          nationality: '',
+          language: '',
           phone: '',
           url: '',
         });
@@ -96,7 +96,7 @@ function App() {
         setFormData({
           name: '',
           email: '',
-          nationality: '',
+          language: '',
           phone: '',
           url: '',
         });
@@ -126,6 +126,13 @@ function App() {
     setFormData(prev => ({
       ...prev,
       [id]: value
+    }));
+  };
+
+  const handleLanguageChange = (value) => {
+    setFormData(prev => ({
+      ...prev,
+      language: value
     }));
   };
 
@@ -209,17 +216,35 @@ function App() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <label htmlFor="nationality" className="text-sm font-medium text-gray-700">
-                    Nationality
+                  <label htmlFor="language" className="text-sm font-medium text-gray-700">
+                    Preferred Language
                   </label>
-                  <Input
-                    type="text"
-                    id="nationality"
-                    value={formData.nationality}
-                    onChange={handleChange}
-                    placeholder="American"
-                    className="rounded-xl focus:border-orange-500 focus:ring-0 focus-visible:ring-0"
-                  />
+                  <Select
+                    value={formData.language}
+                    onValueChange={handleLanguageChange}
+                  >
+                    <SelectTrigger className="rounded-xl focus:border-orange-500 focus:ring-0 focus-visible:ring-0">
+                      <SelectValue placeholder="Select language" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-white max-h-[280px]">
+                      <SelectItem value="english">English</SelectItem>
+                      <SelectItem value="spanish">Spanish (Español)</SelectItem>
+                      <SelectItem value="french">French (Français)</SelectItem>
+                      <SelectItem value="german">German (Deutsch)</SelectItem>
+                      {/* <SelectItem value="italian">Italian (Italiano)</SelectItem>
+                      <SelectItem value="portuguese">Portuguese (Português)</SelectItem>
+                      <SelectItem value="russian">Russian (Русский)</SelectItem>
+                      <SelectItem value="japanese">Japanese (日本語)</SelectItem>
+                      <SelectItem value="korean">Korean (한국어)</SelectItem>
+                      <SelectItem value="chinese">Chinese (中文)</SelectItem>
+                      <SelectItem value="arabic">Arabic (العربية)</SelectItem>
+                      <SelectItem value="hindi">Hindi (हिन्दी)</SelectItem>
+                      <SelectItem value="turkish">Turkish (Türkçe)</SelectItem>
+                      <SelectItem value="dutch">Dutch (Nederlands)</SelectItem>
+                      <SelectItem value="polish">Polish (Polski)</SelectItem>
+                      <SelectItem value="vietnamese">Vietnamese (Tiếng Việt)</SelectItem> */}
+                    </SelectContent>
+                  </Select>
                 </div>
               </div>
               <div className="space-y-2">
