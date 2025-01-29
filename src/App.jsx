@@ -154,7 +154,7 @@ function App() {
           initial="hidden"
           animate="visible"
         >
-          {Array.from("Welcome to Neura").map((letter, index) => (
+          {Array.from("Welcome to Levisoft").map((letter, index) => (
             <motion.span
               key={index}
               variants={textChild}
@@ -166,9 +166,9 @@ function App() {
             className="text-orange-500"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 1.2 }}
+            transition={{ delay: 1.8 }}
           >
-            Talk
+            .io
           </motion.span>
         </motion.p>
 
