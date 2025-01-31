@@ -61,7 +61,7 @@ function App() {
     };
 
     try {
-      const response = await fetch('https://hook.us2.make.com/5tgjuuuypvdihtcc4dibwo89mp4cvxyi', {
+      const response = await fetch('https://hook.us2.make.com/92mfk6mda59y9tx5g9883mt6ggirwp1b', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
