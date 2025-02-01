@@ -9,6 +9,7 @@
     --foreground: 222.2 84% 4.9%;
     /* ... resto de variables de shadcn ... */
   }
+
   .dark {
     --background: 222.2 84% 4.9%;
     --foreground: 210 40% 98%;
@@ -16,11 +17,13 @@
   }
 }
 
+
 /* Estilos base de shadcn */
 @layer base {
   * {
     @apply border-border;
   }
+
   body {
     @apply bg-background text-foreground;
     margin: 0;

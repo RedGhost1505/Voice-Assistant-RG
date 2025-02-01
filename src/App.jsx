@@ -13,6 +13,11 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { motion } from "framer-motion";
+import {
+  MX, US, AR, BO, BR, CR, CO, SV,
+  EC, ES, FR, DE, GT, HN, NI, PA,
+  PY, PE
+} from 'country-flag-icons/react/3x2';
 
 // Add this container variant outside your component
 const textContainer = {
@@ -39,6 +44,27 @@ const textChild = {
     opacity: 0,
     x: 20,
   },
+};
+
+const countryFlags = {
+  '+52': { Flag: MX, name: 'Mexico' },
+  '+1': { Flag: US, name: 'United States' },
+  '+54': { Flag: AR, name: 'Argentina' },
+  '+591': { Flag: BO, name: 'Bolivia' },
+  '+55': { Flag: BR, name: 'Brazil' },
+  '+506': { Flag: CR, name: 'Costa Rica' },
+  '+57': { Flag: CO, name: 'Colombia' },
+  '+503': { Flag: SV, name: 'El Salvador' },
+  '+593': { Flag: EC, name: 'Ecuador' },
+  '+34': { Flag: ES, name: 'Spain' },
+  '+33': { Flag: FR, name: 'France' },
+  '+49': { Flag: DE, name: 'Germany' },
+  '+502': { Flag: GT, name: 'Guatemala' },
+  '+504': { Flag: HN, name: 'Honduras' },
+  '+505': { Flag: NI, name: 'Nicaragua' },
+  '+507': { Flag: PA, name: 'Panama' },
+  '+595': { Flag: PY, name: 'Paraguay' },
+  '+51': { Flag: PE, name: 'Peru' }
 };
 
 function App() {
@@ -259,16 +285,20 @@ function App() {
                     <SelectTrigger className="w-[80px] rounded-l-xl rounded-r-none border-r-0">
                       <SelectValue placeholder="Code" />
                     </SelectTrigger>
-                    <SelectContent className="bg-white">
-                      <SelectItem value="+1">+1 (US)</SelectItem>
-                      <SelectItem value="+52">+52 (MX)</SelectItem>
-                      <SelectItem value="+57">+57 (Col)</SelectItem>
-                      <SelectItem value="+54">+54 (Arg)</SelectItem>
-                      <SelectItem value="+591">+591 (Bol)</SelectItem>
-                      <SelectItem value="+51">+51 (Peru)</SelectItem>
-                      <SelectItem value="+55">+55 (Br)</SelectItem>
-                      <SelectItem value="+33">+33 (Fr)</SelectItem>
-                      <SelectItem value="+49">+49 (Gr)</SelectItem>
+                    <SelectContent
+                      position="popper"
+                      side="bottom"
+                      align="start"
+                      className="w-[100px] bg-white"
+                    >
+                      {Object.entries(countryFlags).map(([code, { Flag, name }]) => (
+                        <SelectItem key={code} value={code}>
+                          <div className="flex items-center">
+                            <Flag className="w-4 h-3 mr-2" />
+                            <span>{code}</span>
+                          </div>
+                        </SelectItem>
+                      ))}
                     </SelectContent>
                   </Select>
                   <Input
